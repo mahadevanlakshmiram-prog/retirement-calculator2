@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Lakshmiram's Retirement Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 15px;
+        }
+        .header h1 {
+            color: #667eea;
+            margin: 0;
+            font-size: 28px;
+        }
+        .header p {
+            color: #666;
+            margin: 10px 0 0;
+            font-size: 14px;
+        }
+        .creator-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            transition: border-color 0.3s;
+            font-family: monospace;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .input-note {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.02);
+        }
+        .result-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+        .result-label {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        .corpus-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2d3748;
+            word-wrap: break-word;
+            font-family: monospace;
+        }
+        .corpus-crore {
+            font-size: 20px;
+            color: #4a5568;
+            margin-top: 8px;
+        }
+        .details {
+            background: #e8eef5;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #555;
+            text-align: left;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin-top: 15px;
+            font-size: 13px;
+            border-radius: 8px;
+            text-align: left;
+        }
+        .instructions-note {
+            background: #e8f4f8;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 13px;
+            border-radius: 8px;
+            text-align: left;
+            line-height: 1.5;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.9);
+            background: rgba(0,0,0,0.2);
+            padding: 12px;
+            border-radius: 12px;
+        }
+        .highlight {
+            background: #fff9c4;
+            padding: 2px 5px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        @media (max-width: 480px) {
+            .card {
+                padding: 18px;
+            }
+            .corpus-amount {
+                font-size: 24px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>📊 LAKSHMIRAM's<br>Retirement Calculator</h1>
+                <p>Know how much corpus you need</p>
+                <div class="creator-badge">
+                    🧠 Built by Lakshmiram | Age 79 | Never too old to create
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>💰 Monthly expense (₹)</label>
+                <input type="number" id="expense" value="100000" step="5000">
+                <div class="input-note">In TODAY's rupees (current spending power)</div>
+            </div>
+
+            <div class="input-group">
+                <label>⏱️ Years left</label>
+                <input type="number" id="years" value="21" step="1">
+                <div class="input-note">Seniors: 100 - age. Youngsters: Retirement age - current age</div>
+            </div>
+
+            <div class="input-group">
+                <label>📈 Inflation rate (%)</label>
+                <input type="number" id="inflation" value="6" step="0.5">
+                <div class="input-note">How fast expenses grow each year</div>
+            </div>
+
+            <div class="input-group">
+                <label>🏦 Return after tax (%)</label>
+                <input type="number" id="return" value="7" step="0.5">
+                <div class="input-note">What your investments earn after tax</div>
+            </div>
+
+            <button onclick="calculate()">🔢 CALCULATE CORPUS</button>
+
+            <div class="result-card" id="result">
+                <div class="result-label">💵 Corpus needed</div>
+                <div class="corpus-amount" id="corpusValue">₹ --</div>
+                <div class="corpus-crore" id="corpusCrore">--</div>
+                <div class="details" id="details">
+                    Adjust numbers above and click Calculate
+                </div>
+                <div id="warning" class="warning" style="display: none;"></div>
+            </div>
+
+            <div class="instructions-note">
+                <strong>📖 HOW TO USE THIS CALCULATOR</strong><br><br>
+                
+                <strong>For SENIORS (age 60+):</strong><br>
+                Enter your CURRENT monthly expense. Result = Corpus needed TODAY to last until age 100.<br><br>
+                
+                <strong>For YOUNGSTERS (age 25-40):</strong><br>
+                This tool tells you the corpus needed AT RETIREMENT. Follow these steps:<br><br>
+                
+                1️⃣ Decide your target monthly expense in TODAY's rupees (e.g., ₹1 lakh)<br>
+                2️⃣ Decide your retirement age → Years left = Retirement age − Current age<br>
+                3️⃣ Use realistic inflation (5-6%) and return (7-8% for long-term equity)<br>
+                <span class="highlight">4️⃣ DOUBLE your expenses every 12 years until retirement</span> — This is a simple rule of thumb. For example, if you have 24 years to retirement, your expenses will roughly quadruple. Use this estimate as your "Monthly expense" input above.<br><br>
+                
+                The result is the lump sum you need WHEN YOU RETIRE.<br><br>
+                
+                <strong>📌 EXAMPLE:</strong><br>
+                A 30-year-old wants ₹1 lakh/month (today's value) at retirement at 60.<br>
+                Years left = 30, inflation 6%, return 7%.<br><br>
+                Using the <span class="highlight">"double every 12 years"</span> rule: 30 years ≈ 2.5 doublings → ₹1L × 2 × 2 × 1.5 ≈ ₹6 lakh/month at retirement.<br>
+                First year retirement expense ≈ ₹72 lakh.<br>
+                <strong>Corpus needed at age 60 ≈ ₹26.5 crore</strong> (with these assumptions).<br><br>
+                
+                How to save that? Use any SIP calculator to find monthly investment needed for 30 years at 9-10% returns.<br><br>
+                
+                Share freely. Built with care by Lakshmiram, age 79.
+            </div>
+        </div>
+        <div class="footer">
+            <strong>👴 Creator: Lakshmiram (Age 79)</strong><br>
+            Built for seniors AND youngsters to plan their retirement journey.<br>
+            Seniors: Know your corpus TODAY. Youngsters: Plan BACKWARDS to your target.<br>
+            Share freely with anyone, any age. ❤️
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            let monthlyExpense = parseFloat(document.getElementById('expense').value);
+            let years = parseInt(document.getElementById('years').value);
+            let inflation = parseFloat(document.getElementById('inflation').value) / 100;
+            let returnRate = parseFloat(document.getElementById('return').value) / 100;
+            
+            if (isNaN(monthlyExpense) || monthlyExpense <= 0) {
+                alert("Please enter a valid monthly expense");
+                return;
+            }
+            if (isNaN(years) || years <= 0 || years > 50) {
+                alert("Please enter valid years (1-50)");
+                return;
+            }
+            
+            let annualExpense = monthlyExpense * 12;
+            let corpus;
+            
+            if (returnRate === inflation) {
+                corpus = annualExpense * years;
+            } else {
+                let ratio = (1 + inflation) / (1 + returnRate);
+                corpus = annualExpense * (1 - Math.pow(ratio, years)) / (1 - ratio);
+            }
+            
+            let warning = "";
+            if (returnRate < inflation) {
+                let realReturn = ((1 + returnRate) / (1 + inflation) - 1) * 100;
+                warning = `⚠️ Your after-tax return (${(returnRate*100).toFixed(1)}%) is LESS than inflation (${(inflation*100).toFixed(1)}%). You are losing ${Math.abs(realReturn).toFixed(1)}% purchasing power every year. Consider higher return investments or reduce expenses.`;
+            }
+            
+            let crore = corpus / 10000000;
+            let formatted = "₹ " + corpus.toLocaleString('en-IN');
+            
+            document.getElementById('corpusValue').innerHTML = formatted;
+            document.getElementById('corpusCrore').innerHTML = `≈ ₹${crore.toFixed(2)} crore`;
+            document.getElementById('details').innerHTML = `
+                <strong>📋 Summary:</strong><br>
+                • Monthly expense (today's value): ₹${monthlyExpense.toLocaleString('en-IN')}<br>
+                • Years to cover: ${years}<br>
+                • Inflation: ${(inflation*100).toFixed(1)}%<br>
+                • Your return: ${(returnRate*100).toFixed(1)}%<br>
+                • Total withdrawal (Year 1): ₹${annualExpense.toLocaleString('en-IN')}<br>
+                • Last year withdrawal: ₹${(annualExpense * Math.pow(1+inflation, years-1)).toLocaleString('en-IN')}
+            `;
+            
+            let warningDiv = document.getElementById('warning');
+            if (warning) {
+                warningDiv.innerHTML = warning;
+                warningDiv.style.display = 'block';
+            } else {
+                warningDiv.style.display = 'none';
+            }
+        }
+        
+        calculate();
+        
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') calculate();
+            });
+        });
+    </script>
+</body>
+</html>
